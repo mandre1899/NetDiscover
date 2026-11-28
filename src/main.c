@@ -4,5 +4,5 @@
 
 int main(void) {
   printf("Starting!");
-  scan();
+  scan(); // Scan for available interfaces on the host
 }
