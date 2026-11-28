@@ -8,8 +8,9 @@
 // Network Specific
 #include <arpa/inet.h>
 #include <ifaddrs.h>
+#include <net/if_dl.h>
 #include <sys/socket.h>
 #include <sys/types.h>
 
 void scan(void);
-char *convert_ip(struct sockaddr *addr);
+char *convert_sockaddr(struct sockaddr *addr);
