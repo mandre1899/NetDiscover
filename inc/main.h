@@ -13,4 +13,6 @@
 #include <sys/types.h>
 
 void scan(void);
-char *convert_sockaddr(struct sockaddr *addr);
+
+const char *convert_sockaddr(const struct sockaddr *sa, char *buf,
+                             size_t buflen);
