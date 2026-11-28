@@ -5,6 +5,6 @@ void scan(void) {
 
   getifaddrs(&ifap);
   for (struct ifaddrs *it = ifap; it != NULL; it = it->ifa_next) {
-    printf("%s\n", it->ifa_name);
+    printf("%s -> %s\n", convert_ip(it->ifa_addr), it->ifa_name);
   }
 }

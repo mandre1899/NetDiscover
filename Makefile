@@ -10,8 +10,9 @@ SRC_DIR						:= src/
 OBJS_DIR					:= objs/
 
 ENVIRONMENT_FILES	:= $(addprefix environment/, scan.c)
+HELPER_FILES			:= $(addprefix helper/, convert.c)
 
-MELTING_POT			:= $(BASE_FILE) $(ENVIRONMENT_FILES)
+MELTING_POT			:= $(BASE_FILE) $(ENVIRONMENT_FILES) $(HELPER_FILES)
 
 SRCS							:= $(addprefix $(SRC_DIR), $(MELTING_POT))
 
