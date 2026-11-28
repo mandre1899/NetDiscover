@@ -1,0 +1,43 @@
+NAME				:= WebDiscover
+COMPILER		:= cc
+CFLAGS			:= -Wall -Werror -Wextra -Wpedantic -Wno-unused-parameter -Wno-unused-variable -Wno-unused-function -Wno-unused-but-set-variable
+INCLUDE_DIR := -Iinc/
+
+
+
+BASE_FILE					:= main.c
+SRC_DIR						:= src/
+OBJS_DIR					:= objs/
+
+ENVIRONMENT_FILES	:= $(addprefix environment/, scan.c)
+
+MELTING_POT			:= $(BASE_FILE) $(ENVIRONMENT_FILES)
+
+SRCS							:= $(addprefix $(SRC_DIR), $(MELTING_POT))
+
+# All .c to .o -> See compilation Rule $< $@
+OBJS					:= $(addprefix $(OBJS_DIR), $(SRCS:%.c=%.o))
+
+
+
+
+all: $(NAME)
+
+$(NAME): $(OBJS)
+	$(COMPILER) $(CFLAGS) $(INCLUDE_DIR) $(OBJS) -o $(NAME)
+
+#Rule to compile all .o files
+$(OBJS_DIR)%.o: %.c | $(OBJS_DIR)
+	@mkdir -p $(@D)
+	$(CC) $(CFLAGS) $(INCLUDE_DIR) -c $< -o $@
+
+$(OBJS_DIR):
+	@mkdir -p $(OBJS_DIR)
+
+clean:
+	rm -rf objs/
+
+fclean: clean
+	rm $(NAME)
+
+.PHONY: all clean flcean
