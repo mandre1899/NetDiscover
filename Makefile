@@ -1,4 +1,4 @@
-NAME				:= WebDiscover
+NAME				:= NetDiscover
 COMPILER		:= cc
 CFLAGS			:= -Wall -Werror -Wextra -Wpedantic -Wno-unused-parameter -Wno-unused-variable -Wno-unused-function -Wno-unused-but-set-variable
 INCLUDE_DIR := -Iinc/
