@@ -30,14 +30,10 @@ NetworkInfo *scan(void) {
       }
       info->ipAddress = malloc(sizeof(struct sockaddr));
       info->subnetMask = malloc(sizeof(struct sockaddr));
-      printf("Interface: %s\n", it->ifa_name);
-      if (!strncmp(it->ifa_name, "en", 2)) {
-        info->interface = EN;
-      } else if (!strncmp(it->ifa_name, "utun", 4)) {
-        info->interface = UTUN;
-      } else if (!strncmp(it->ifa_name, "llw", 3)) {
-        info->interface = LLW;
-      }
+      info->interface = getInterfaceType(it->ifa_name);
+      strncpy(info->interfaceName, it->ifa_name,
+              sizeof(info->interfaceName) - 1);
+      info->interfaceName[sizeof(info->interfaceName) - 1] = '\0';
       info->ipAddress = it->ifa_addr;
       info->subnetMask = it->ifa_netmask;
     }

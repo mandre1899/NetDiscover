@@ -19,15 +19,8 @@ int main(void) {
            convert_sockaddr(it->ipAddress, buf_1, BUFFER_SIZE));
     printf("Subnet-Mask: %s\n",
            convert_sockaddr(it->subnetMask, buf_2, BUFFER_SIZE));
-    if (it->interface == EN) {
-      printf("Net-Interface: EN");
-    } else if (it->interface == UTUN) {
-      printf("Net-Interface: UTUN");
-    } else if (it->interface == LLW) {
-      printf("Net-Interface: UTUN");
-    } else {
-      printf("Network Interface not known");
-    }
+    printInterfaceType(&it->interface);
+    printf("Iface-Plain: %s", it->interfaceName);
     printf("\n\n");
   }
   printf("\n\n");
