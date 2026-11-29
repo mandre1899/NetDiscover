@@ -1,5 +1,4 @@
 #include <main.h>
-#include <sys/socket.h>
 
 // Helper function to convert a sockaddr structure
 // to a human-readable IP or MAC address string

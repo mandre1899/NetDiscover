@@ -1,6 +1,6 @@
 [
   {
-    "file": "src/main.c",
+    "file": "src/environment/scan.c",
     "arguments": [
       "/usr/bin/cc",
       "-Wall",
@@ -13,32 +13,11 @@
       "-Wno-unused-but-set-variable",
       "-Iinc/",
       "-c",
-      "src/main.c",
+      "src/environment/scan.c",
       "-o",
-      "objs/src/main.o"
+      "objs/src/environment/scan.o"
     ],
     "directory": "/Users/mateoandre/Development/Private/NetDiscover",
-    "output": "objs/src/main.o"
-  },
-  {
-    "file": "src/environment/test.c",
-    "arguments": [
-      "/usr/bin/cc",
-      "-Wall",
-      "-Werror",
-      "-Wextra",
-      "-Wpedantic",
-      "-Wno-unused-parameter",
-      "-Wno-unused-variable",
-      "-Wno-unused-function",
-      "-Wno-unused-but-set-variable",
-      "-Iinc/",
-      "-c",
-      "src/environment/test.c",
-      "-o",
-      "objs/src/environment/test.o"
-    ],
-    "directory": "/Users/mateoandre/Development/Private/NetDiscover",
-    "output": "objs/src/environment/test.o"
+    "output": "objs/src/environment/scan.o"
   }
 ]

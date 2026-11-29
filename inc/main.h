@@ -9,10 +9,12 @@
 #include <arpa/inet.h>
 #include <ifaddrs.h>
 #include <net/if_dl.h>
+#include <stdlib.h>
 #include <sys/socket.h>
 #include <sys/types.h>
 
-void scan(void);
+// Own
+#include <scan.h>
 
 const char *convert_sockaddr(const struct sockaddr *sa, char *buf,
                              size_t buflen);
